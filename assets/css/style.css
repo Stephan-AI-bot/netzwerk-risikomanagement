@@ -61,7 +61,7 @@ p{margin:0 0 1.1em}
 .nav{display:flex;align-items:center;gap:.3rem;list-style:none;margin:0;padding:0}
 .nav a{display:block;white-space:nowrap;font-family:var(--kopf);font-weight:600;font-size:.98rem;color:var(--nacht);text-decoration:none;padding:.55rem .9rem;border-radius:999px}
 .nav a:hover,.nav a[aria-current="true"]{background:var(--papier);color:var(--blau-tief)}
-.nav .btn{padding:.65rem 1.2rem;font-size:.95rem;margin-left:.4rem}
+.nav .btn{padding:.65rem 1.2rem;font-size:.95rem;margin-left:.4rem;color:#fff}
 .nav .btn:hover{background:var(--blau-tief)}
 .menue-knopf{display:none;background:none;border:0;font-family:var(--kopf);font-weight:700;font-size:1rem;color:var(--nacht);padding:.6rem .8rem;cursor:pointer;align-items:center;gap:.5rem}
 .menue-knopf span{display:block;width:24px;height:2px;background:currentColor;position:relative}
@@ -93,7 +93,7 @@ p{margin:0 0 1.1em}
 .fels-l{left:0;width:36vw;bottom:-14.3vw}
 .fels-r{right:0;width:54vw;bottom:-8.7vw}
 .figur-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
-@media (max-width:700px){.szene{height:46vw;margin-top:.5rem}}
+@media (max-width:700px){.szene{height:40vw;margin-top:.5rem}}
 
 
 /* Abschnitte */
@@ -101,8 +101,8 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .papier{background:var(--papier)}
 .kopfteil{max-width:760px;margin-bottom:3rem}
 .raster{display:grid;gap:1.4rem}
-.raster-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.raster-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.raster-3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.raster-2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .karte{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:0 1px 0 rgba(20,38,58,.06),0 12px 36px -24px rgba(20,38,58,.35);border:1px solid rgba(20,38,58,.06);transition:transform .25s,box-shadow .25s}
 .karte:hover{transform:translateY(-4px);box-shadow:var(--schatten)}
 .karte p:last-child{margin-bottom:0}
@@ -121,11 +121,11 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .lehrgang .kicker{color:var(--cyan)}
 .lehrgang .lead{color:#B9CBDD}
 .siegel{display:inline-flex;align-items:center;gap:.6rem;background:rgba(3,206,255,.12);border:1px solid rgba(3,206,255,.45);color:#fff;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;font-size:.95rem;margin-bottom:1.4rem}
-.eckdaten{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:2.2rem 0}
+.eckdaten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1rem;margin:2.2rem 0}
 .eckdaten div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.1rem 1.2rem}
 .eckdaten small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#8FB3D6;font-weight:700}
 .eckdaten strong{font-family:var(--kopf);font-size:1.25rem;color:#fff}
-.module{counter-reset:m;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:2.5rem 0}
+.module{counter-reset:m;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem;margin:2.5rem 0}
 .modul{counter-increment:m;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.5rem 1.5rem 1.3rem}
 .modul::before{content:"Tag " counter(m);display:block;font-family:var(--kopf);font-weight:800;color:var(--cyan);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
 .modul h3{font-size:1.15rem}
@@ -133,7 +133,7 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .hinweis-klein{font-size:.9rem;color:#8FA9C2}
 
 /* Veranstaltungen */
-.termin{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:start}
+.termin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6rem;align-items:start}
 .datum{min-width:110px;text-align:center;background:linear-gradient(160deg,var(--blau),var(--blau-tief));color:#fff;border-radius:16px;padding:1rem .8rem;font-family:var(--kopf)}
 .datum b{display:block;font-size:1.9rem;line-height:1.05}
 .datum span{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
@@ -191,7 +191,7 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .hp{position:absolute;left:-5000px}
 
 /* Kontakt */
-.kontakt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.kontakt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.3rem}
 .kontakt-raster .karte{padding:1.8rem;display:flex;flex-direction:column}
 .kontakt-raster .karte .btn{margin-top:auto;align-self:flex-start;white-space:nowrap;padding:.8rem 1.3rem}
 .kontakt-raster a{text-decoration:none;font-weight:700}
@@ -234,4 +234,36 @@ dialog::backdrop{background:rgba(14,27,43,.6);backdrop-filter:blur(3px)}
   .buehne .lead{font-size:1.02rem;margin-bottom:1.4rem}
   .buehne .btn{padding:.85rem 1.2rem;font-size:.95rem}
   .buehne .knoepfe{gap:.6rem}
+}
+
+/* Smartphone-Feinschliff */
+@media (max-width:600px){
+  section{padding:3.2rem 0}
+  .kopfteil{margin-bottom:2rem}
+  .karte{padding:1.5rem}
+  .termin{grid-template-columns:1fr;gap:1rem}
+  .datum{display:inline-flex;align-items:baseline;gap:.5rem;min-width:0;padding:.55rem 1rem;justify-self:start}
+  .datum b{font-size:1.25rem}
+  .btn{max-width:100%;white-space:normal;text-align:center}
+  .eckdaten{grid-template-columns:1fr 1fr;gap:.7rem}
+  .eckdaten strong{font-size:1.05rem}
+  .module{gap:.8rem}
+  .modul{padding:1.2rem}
+  .empfehlung{padding:1.6rem}
+  .empfehlung h3{font-size:1.35rem}
+  .formular{padding:1.4rem}
+  .test{padding:1.3rem;border-radius:18px}
+  .antwort{padding:.85rem 1rem;font-size:.98rem}
+  .skala-text{font-size:.68rem}
+  .fakten{gap:1.2rem 1.8rem}
+  .fakten strong{font-size:1.35rem}
+  .fuss{padding-top:3rem}
+  .fuss-unten{flex-direction:column}
+  dialog .dialog-kopf,dialog .dialog-inhalt{padding-left:1.4rem;padding-right:1.4rem}
+  h2{font-size:1.75rem}
+  .btn{padding:.9rem 1.25rem}
+  .fuss-raster{grid-template-columns:1fr 1fr;gap:2rem 1.5rem}
+  .fuss-raster>div:first-child{grid-column:1/-1}
+  .kontakt-raster{gap:.8rem}
+  .kontakt-raster .karte{padding:1.3rem}
 }
