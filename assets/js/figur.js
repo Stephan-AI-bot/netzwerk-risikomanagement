@@ -1,7 +1,7 @@
 /* Netzwerk Risikomanagement Österreich – animierte Figur in der Startbühne
-   Ablauf (Schleife, ca. 11,4 s): läuft von rechts zum Felsrand → blickt hinab →
+   Ablauf (Schleife, ca. 11,9 s): geht von rechts zum Felsrand → blickt hinab →
    geht einige Schritte zurück → geht in die Hocke → nimmt Anlauf → springt über die
-   Kluft → landet → läuft links aus dem Bild → 1 s Pause → von vorn.
+   Kluft → landet → geht links aus dem Bild → 1 s Pause → von vorn.
    Gezeichnet als SVG-Gelenkfigur (Vorwärtskinematik), ohne externe Bibliotheken. */
 (function () {
   "use strict";
@@ -146,7 +146,7 @@
   }
 
   /* ---------- Zeitleiste ---------- */
-  var DAUER = 11.4;
+  var DAUER = 11.9;
   var schritteStrecke = 0; // für Phasenberechnung
   function zustand(t) {
     // liefert {x (Anteil der Breite), pose, luft (0..1 Höhe), sichtbar}
@@ -184,14 +184,16 @@
       var ps = p < 0.25 ? mische(rennen(0), sprung(), glatt(p / 0.25)) : (p > 0.78 ? mische(sprung(), landung(), glatt((p - 0.78) / 0.22)) : sprung());
       return { x: 0.585 + (0.235 - 0.585) * p, pose: ps, luft: 4 * p * (1 - p), sprung: p };
     }
-    if (t < 8.5) { // Landung, abfedern
-      p = (t - 8.2) / 0.3;
-      return { x: 0.235 - 0.02 * p, pose: mische(landung(), rennen(Math.PI), glatt(p)) };
+    if (t < 8.6) { // Landung, abfedern und aufrichten
+      p = (t - 8.2) / 0.4;
+      return { x: 0.235 - 0.012 * glatt(p), pose: mische(landung(), stehen(), glatt(p)) };
     }
-    if (t < 10.4) { // hinauslaufen
-      p = (t - 8.5) / 1.9;
-      var xo = 0.215 + (-0.16 - 0.215) * p;
-      return { x: xo, pose: rennen(weg(0.215 - xo, 0.62) + Math.PI) };
+    if (t < 10.9) { // gemächlich nach links hinausgehen
+      p = (t - 8.6) / 2.3;
+      var xo = 0.223 + (-0.13 - 0.223) * p;
+      var pg = gehen(weg(0.223 - xo, 0.33), 1);
+      if (p < 0.12) pg = mische(stehen(), pg, glatt(p / 0.12));
+      return { x: xo, pose: pg };
     }
     return { x: -0.3, pose: stehen(), versteckt: true };
   }
