@@ -191,7 +191,9 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .hp{position:absolute;left:-5000px}
 
 /* Kontakt */
-.kontakt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.kontakt-raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.kontakt-raster .karte{padding:1.8rem;display:flex;flex-direction:column}
+.kontakt-raster .karte .btn{margin-top:auto;align-self:flex-start;white-space:nowrap;padding:.8rem 1.3rem}
 .kontakt-raster a{text-decoration:none;font-weight:700}
 
 /* Dialog Programm 2027 */
